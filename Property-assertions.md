@@ -19,6 +19,6 @@ The following example illustrates several ways of making these assertions.
 
 `Expect(value).not.with.properties` will verify that each of the property assertions does not hold.
 
-## `with.allProperties`
+## `.with.allProperties`
 
 The `allProperties` method functions much like `properties` except that it requires all properties to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
