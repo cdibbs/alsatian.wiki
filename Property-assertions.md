@@ -4,15 +4,14 @@ Ensures the expected object contains the provided subset of properties with thei
 The following example illustrates several ways of making these assertions.
 
 ```typescript
-  Expect(viewModel)
-    .with.properties({
-      username: /exampleuser\d+/,
-      email: e => Expect(e).to.match(/\w+\@example.com/),
-      academicInfo: {
-        gpa: g => g > 3.5,
-        type: "Graduate Student"
-      }
-    });
+  Expect(viewModel).with.properties({
+    username: /exampleuser\d+/,
+    email: e => Expect(e).to.match(/\w+\@example.com/),
+    academicInfo: {
+      gpa: g => g > 3.5,
+      type: "Graduate Student"
+    }
+  });
 ```
 
 ## Negation
