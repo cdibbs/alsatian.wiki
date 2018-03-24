@@ -1,12 +1,12 @@
-## `.with.properties`
-Ensures the expected object contains the provided subset of properties with their corresponding value assertions.
+## `.toHave`
+Recursively asserts over the expected object's properties.
 
-The following example illustrates several ways of making these assertions.
+The following example demonstrates several ways of making these assertions.
 
 ```typescript
-  Expect(viewModel).with.properties({
+  Expect(viewModel).toHave({
     username: /exampleuser\d+/,
-    email: e => Expect(e).to.match(/\w+\@example.com/),
+    email: e => Expect(e).toMatch(/\w+\@example.com/),
     academicInfo: {
       gpa: g => g > 3.5,
       type: "Graduate Student"
@@ -14,10 +14,6 @@ The following example illustrates several ways of making these assertions.
   });
 ```
 
-## Negation
+## `.toHaveAll`
 
-`Expect(value).not.with.properties` will verify that each of the property assertions does not hold.
-
-## `.with.allProperties`
-
-The `allProperties` method functions much like `properties` except that it requires all properties to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
+Like `.toHave`, except that it requires (at compile time) all properties to be specified, not only a subset. Failure to do so will result in compile-time errors. This helps ensure that your tests stay up-to-date with any model changes.
