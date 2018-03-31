@@ -32,7 +32,7 @@ Expect(viewModel).without.keys(["four", "five", "six"]);
 
 Verifies that the expected array contains the given elements.
 
-```
+```typescript
 Expect(results).with.elements([4,5,6]);
 
 // .without is synonymous with .not.with
