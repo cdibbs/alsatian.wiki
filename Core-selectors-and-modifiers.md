@@ -14,12 +14,10 @@ Begin talking about whole entities (as opposed to properties). E.g., `.to.equal`
 
 ## that
 
-A contextual alias for `to`. Available only when narrowing the scope is possible/meaningful.
-
-### Example:
+Synonymous with `to`. Available only when narrowing the scope is possible/meaningful.
 
 ```typescript
-Expect(val).to.have(p => p.prop).that
+Expect(val).to.have(p => p.prop).that.equals(3);
 ```
 
 ## not
@@ -30,9 +28,8 @@ Negates subsequent context, e.g., `Expect(val).not.to.equal(3)`.
 
 Facilitates parameterized testing (e.g., `@TestCase`).
 
-### Example:
 ```typescript
-Expect(lambda).maybe(ok).to.throw()
+Expect(lambda).maybe(ok).to.throw();
 ```
 
 ## and
