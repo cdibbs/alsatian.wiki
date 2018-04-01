@@ -17,9 +17,9 @@ Expect(returnVal).to.equal(3.14);
 Expect(viewModel).to.have(p => p.prop).that.equals(3.14);
 ```
 
-A number of aliases exist for readability.
+A number of helper methods exist mainly for readability:
 
-```
+```typescript
 strictlyEqual(expected: T): FluentMatcherCore<T, TParent>;
 looselyEqual(expected: T): FluentMatcherCore<T, TParent>;
 deeplyEqual(
@@ -31,11 +31,13 @@ deepLooselyEqual(expected: T): FluentMatcherCore<T, TParent>;
 ```
 ### Comparison types
 
-EqType can be one of `deepStrictly`, `deepLoosely`, `loosely`, `strictly`.
+EqType can be one of `deepStrictly`, `deepLoosely`, `loosely`, or `strictly`.
 
 ## .to.beDefined
 
 Checks whether the contextual value is defined.
+
+**Scope:** Preserves/unchanged.
 
 ```typescript
 beDefined(): FluentMatcherCore<T, TParent>;
@@ -49,7 +51,7 @@ Expect(val).to.beDefined();
 
 ## .to.match, .to.haveMatches
 
-Checks whether the contextual value matches the given regular expression.
+Check whether the contextual value matches the given regular expression.
 
 **Scope:** `haveMatches` optionally narrows scope while `match` preserves it.
 
@@ -100,6 +102,8 @@ Expect(lambda)
 
 Checks whether the contextual value satisfies (causes to evaluate to true) the given predicate.
 
+**Scope:** Preserves/unchanged.
+
 ```typescript
 satisfy(
         predicate: (t: T) => boolean
@@ -116,6 +120,8 @@ Expect(val).to.satisfy(v => complicatedBizConstraint(val));
 
 Checks whether the contextual value is an instance of the expected type.
 
+**Scope:** Preserves/unchanged.
+
 ```typescript
 beInstanceOf(expectedType: {
         new(): any;
@@ -131,6 +137,8 @@ Expect(val).to.beInstanceOf(MyModel);
 ## .to.have
 
 Existence-checks the selected property and narrows the fluent context to its value.
+
+**Scope:** Narrows to the selected property's value.
 
 ```typescript
 have<R>(selector: (t: T) => R): FluentMatcherCore<R, T>;
