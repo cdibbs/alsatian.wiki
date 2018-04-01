@@ -1,5 +1,6 @@
-The fluent assertions API provides a way to string assertions together with ever-narrowing scopes,
-allowing you to communicate expectations with clarity and precision.
+The FluentExpect API provides a way to string assertions together with the possibility of
+narrowing the scope, when it makes sense, allowing you to communicate expectations clearly
+and precisely.
 
 Here is an example of assertions that narrow scopes:
 
@@ -30,6 +31,5 @@ Expect(viewModel)
     someOther: 3,
   });
 ```
-
 
 [properties]: property-assertions "Property assertions page"
