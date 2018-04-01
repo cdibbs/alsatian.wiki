@@ -38,3 +38,11 @@ Expect(lambda).maybe(ok).to.throw()
 ## and
 
 A no-op that helps grammatically beautify.
+
+## lastContextualValue
+
+Unwraps the contextual value from the Expect framework, and returns it. Useful mainly for debugging.
+
+```typescript
+let propVal = Expect(val).to.have(p => p.prop).lastContextualValue;
+```
