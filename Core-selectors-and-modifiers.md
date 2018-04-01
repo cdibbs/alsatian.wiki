@@ -14,7 +14,7 @@ Begin talking about whole entities (as opposed to properties). E.g., `.to.equal`
 
 ## that
 
-Synonymous with `to`. Available only when narrowing the scope is possible/meaningful.
+Synonymous with [to](#to). Available only when narrowing the scope is possible/meaningful.
 
 ```typescript
 Expect(val).to.have(p => p.prop).that.equals(3);
