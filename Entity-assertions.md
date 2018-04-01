@@ -4,7 +4,7 @@ The FluentExpect API provides for asserting over whole entities. In other words,
 
 ## .to.equal
 
-Compares the contextual entity with an expected entity. By default, the comparison is shallow and strictly equal (===).
+Compares the contextual value with an expected one. By default, the comparison is shallow and strictly equal (===).
 
 ```typescript
 equal(expected: T, eqType: EqType = EqType.strictly): FluentMatcherCore<T, TParent>
