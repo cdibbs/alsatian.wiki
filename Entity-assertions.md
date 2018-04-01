@@ -70,7 +70,7 @@ Expect(val)
 
 Expect(val)
   .to.haveMatches(/(\d+)-(\d+)/)
-  .that.has(parts => +parts[0])
+  .that.has(parts => +parts[1])
   .that.equals(3);
 ```
 
