@@ -53,7 +53,7 @@ Expect(val).to.beDefined();
 
 Check whether the contextual value matches the given regular expression.
 
-**Scope:** `haveMatches` optionally narrows scope while `match` preserves it.
+**Scope:** `haveMatches` optionally narrows scope, while `match` preserves it.
 
 ```typescript
 match(matcher: RegExp): FluentMatcherCore<string, TParent>
