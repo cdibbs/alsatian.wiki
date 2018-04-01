@@ -53,10 +53,11 @@ Expect(val).to.beDefined();
 
 Check whether the contextual value matches the given regular expression.
 
-**Scope:** `haveMatches` optionally narrows scope, while `match` preserves it.
+**Scope:** `haveMatches` optionally narrows the scope to the matching parts, while `match` preserves it.
 
 ```typescript
-match(matcher: RegExp): FluentMatcherCore<string, TParent>
+match(matcher: RegExp): FluentMatcherCore<string, TParent>;
+haveMatches(matcher: RegExp): FluentMatcherCore<string[], TParent>;
 ```
 
 ### Example
@@ -93,7 +94,7 @@ throw<TError extends Error>(errorType?: {
 Expect(lambda)
   .to.throw(MyError)
   .with.properties({
-    message: /matcher/,
+    message: /some regex/,
     custom: c => Expect(c).to.beDefined() // ...
   });
 ```
@@ -125,7 +126,7 @@ Checks whether the contextual value is an instance of the expected type.
 ```typescript
 beInstanceOf(expectedType: {
         new(): any;
-    }): FluentMatcherCore<T, TParent>
+    }): FluentMatcherCore<T, TParent>;
 ```
 
 ### Example
