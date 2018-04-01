@@ -1,4 +1,4 @@
-The Fluent API for entities provides a language for describing whole entities. In other words, where [property assertions][props] deal with an entity's specific properties, entity assertions talk about the whole entity, itself. This page describes the available methods.
+The FluentExpect API provides for asserting over whole entities. In other words, where [property assertions][props] deal with an entity's specific properties, entity assertions talk about the whole entity, itself. This page describes the available methods.
 
 **Note:** contextual aliases (e.g., .that.[alias]) exist for each method, but functionally, the methods are the same. The aliases exist to make the API's grammar a little easier on the eyes. 😃 
 
@@ -35,17 +35,48 @@ EqType can be one of `deepStrictly`, `deepLoosely`, `loosely`, `strictly`.
 
 ## .to.beDefined
 
+Checks whether the contextual value is defined.
+
 ```typescript
 beDefined(): FluentMatcherCore<T, TParent>;
 ```
 
-## .to.match
+### Example
+
+```typescript
+Expect(val).to.beDefined();
+```
+
+## .to.match, .to.haveMatches
+
+Checks whether the contextual value matches the given regular expression.
+
+**Scope:** `haveMatches` optionally narrows scope while `match` preserves it.
 
 ```typescript
 match(matcher: RegExp): FluentMatcherCore<string, TParent>
 ```
 
+### Example
+
+```typescript
+Expect(val)
+  .to.match(/(\d+)-(\d+)-(\d+)/);
+
+// or
+
+Expect(val)
+  .to.haveMatches(/(\d+)-(\d+)/)
+  .that.has(parts => +parts[0])
+  .that.equals(3);
+```
+
 ## .to.throw
+
+Checks whether the contextual value (often a lambda, though it could be getters and other such),
+throw an error. Error type is an optional parameter.
+
+**Scope:** Narrows to the actual error object for further matching.
 
 ```typescript
 throw(): FluentMatcherCore<Error, TParent>;
@@ -54,7 +85,20 @@ throw<TError extends Error>(errorType?: {
     }): FluentMatcherCore<TError, TParent>;
 ```
 
+### Example
+
+```typescript
+Expect(lambda)
+  .to.throw(MyError)
+  .with.properties({
+    message: /matcher/,
+    custom: c => Expect(c).to.beDefined() // ...
+  });
+```
+
 ## .to.satisfy
+
+Checks whether the contextual value satisfies (causes to evaluate to true) the given predicate.
 
 ```typescript
 satisfy(
@@ -62,12 +106,26 @@ satisfy(
     ): FluentMatcherCore<T, TParent>;
 ```
 
+### Example
+
+```typescript
+Expect(val).to.satisfy(v => complicatedBizConstraint(val));
+```
+
 ## .to.beInstanceOf
+
+Checks whether the contextual value is an instance of the expected type.
 
 ```typescript
 beInstanceOf(expectedType: {
         new(): any;
     }): FluentMatcherCore<T, TParent>
+```
+
+### Example
+
+```typescript
+Expect(val).to.beInstanceOf(MyModel);
 ```
 
 ## .to.have
