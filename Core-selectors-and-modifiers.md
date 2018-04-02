@@ -24,6 +24,20 @@ Expect(val).to.have(p => p.prop).that.equals(3);
 
 Negates subsequent context, e.g., `Expect(val).not.to.equal(3)`.
 
+**Note:** Negation only applies to the next term. For example:
+
+```typescript
+Expect(lambda).not.to.throw(MyError).with.properties({ message: msg });
+```
+
+It might be tempting to believe this assertion will pass as long as any errors thrown don't have a message
+equal to `msg`. However, `.not.to.throw` will fail before `.with.properties` has a chance to execute. The proper
+way to write this is:
+
+```typescript
+Expect(lambda).to.throw(MyError).without.properties({ message: msg });
+```
+
 ## maybe
 
 Facilitates parameterized testing (e.g., `@TestCase`).
