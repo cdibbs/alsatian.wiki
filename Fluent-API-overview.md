@@ -1,6 +1,6 @@
 The FluentExpect API provides a way to string assertions together with the possibility of
 narrowing the scope, when it makes sense, allowing you to communicate expectations clearly
-and precisely.
+and concisely.
 
 Here is an example of assertions that narrow scopes:
 
