@@ -13,7 +13,7 @@ Expect(viewModel)
 ```
 
 ## Forking scopes
-Note that, at the fluent level (.dot.dot.dot), scopes can only narrow. To fork a scope,
+Note that, at the fluent level, scopes can only narrow. To fork a scope,
 there are a few options. First, you can break it apart by assigning it to a variable:
 
 ```typescript
