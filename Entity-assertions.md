@@ -78,8 +78,8 @@ Expect(val)
 
 ## .to.throw
 
-Checks whether the contextual value (often a lambda, though it could be getters and other such),
-throw an error. Error type is an optional parameter.
+Checks whether the contextual value throws an error. The parameter `errorType` is optional,
+and, if provided, the assertion will fail if the thrown error isn't an instance of it.
 
 **Scope:** Narrows to the actual error object for further matching.
 
